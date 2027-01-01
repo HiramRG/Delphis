@@ -28,7 +28,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           gradle-version: "8.11.1"
       # Unit tests, including the layout check (LayoutCheckTest): every screen drawn at the Thor's two sizes,
@@ -132,7 +132,7 @@ jobs:
       # browser or the GitHub app (Releases section on the repo's main page).
       - name: Publish "latest" release
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: latest
           target_commitish: ${{ github.sha }}
@@ -167,7 +167,7 @@ jobs:
       # installs when Settings → Updates → Update channel is Beta. Stable ("latest") only changes from main.
       - name: Publish "beta" release
         if: github.ref == 'refs/heads/beta' && github.event_name != 'pull_request'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: beta
           target_commitish: ${{ github.sha }}
